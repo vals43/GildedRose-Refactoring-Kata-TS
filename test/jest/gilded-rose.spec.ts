@@ -149,4 +149,18 @@ describe('GildedRose.updateQuality characterization', () => {
       new GildedRose([]).updateQuality();
     });
   });
+
+  describe('invalid input', () => {
+    it('rejects a null inventory', () => {
+      expect(() => new GildedRose(null as any).updateQuality()).toThrow(TypeError);
+    });
+
+    it('rejects a null item', () => {
+      expect(() => new GildedRose([null as any]).updateQuality()).toThrow(TypeError);
+    });
+
+    it('rejects an item with a null name', () => {
+      expect(() => new GildedRose([new Item(null as any, 0, 10)]).updateQuality()).toThrow(TypeError);
+    });
+  });
 });

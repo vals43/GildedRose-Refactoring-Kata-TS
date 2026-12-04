@@ -22,7 +22,15 @@ export class GildedRose {
   }
 
   updateQuality() {
+    if (this.items === null || this.items === undefined) {
+      throw new TypeError('items must not be null or undefined');
+    }
+
     for (const item of this.items) {
+      if (item === null || item === undefined) {
+        throw new TypeError('item must not be null or undefined');
+      }
+
       this.updaterFactory.updaterFor(item).update(item);
     }
 
